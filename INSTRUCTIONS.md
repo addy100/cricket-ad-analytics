@@ -1,5 +1,19 @@
 # Usage instructions
 
+## Streamlit web app
+
+Launch the web application from the project directory:
+
+```bash
+.venv/bin/python -m streamlit run streamlit_app.py
+```
+
+Upload an authorized MP4, MOV, MKV, or AVI file up to 200 MB and five minutes. Use the sidebar to adjust the brand/player list and sampling interval, then select **Analyze video**. Detected brand names appear as on-screen notifications and in the result table. Select **Download analysis CSV** to save the results.
+
+Settings and result rows are isolated to the current session in an in-memory SQLite database. They disappear with the session. Uploaded video bytes are written to a temporary directory for OCR and removed when processing exits; no video file or credentials are persisted by the app. A failed scan also cleans its temporary files.
+
+For Streamlit Cloud setup and optional consent-based IP audit requirements, see [STREAMLIT_DEPLOYMENT.md](STREAMLIT_DEPLOYMENT.md).
+
 ## 1. Install
 
 Use Python 3.10 or later. From the project directory:
